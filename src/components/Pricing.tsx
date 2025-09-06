@@ -1,136 +1,120 @@
 
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
+import { Calendar, Phone, MessageCircle, Clock, CheckCircle, Users } from 'lucide-react';
 
-const Pricing = () => {
-  const plans = [
-    {
-      name: "Starter",
-      price: "Free",
-      description: "Perfect for small businesses starting their fintech journey",
-      features: [
-        "Up to 100 transactions/month",
-        "Basic payment processing",
-        "Standard reporting",
-        "Email support",
-        "Basic fraud protection"
-      ],
-      buttonText: "Get Started",
-      buttonVariant: "outline",
-      popular: false
-    },
-    {
-      name: "Professional",
-      price: "$99",
-      period: "per month",
-      description: "Ideal for growing businesses with higher transaction volumes",
-      features: [
-        "Up to 10,000 transactions/month",
-        "Advanced payment processing",
-        "Real-time analytics",
-        "Multi-currency support",
-        "Advanced fraud protection",
-        "API access",
-        "Priority support"
-      ],
-      buttonText: "Start 14-day trial",
-      buttonVariant: "default",
-      popular: true
-    },
-    {
-      name: "Enterprise",
-      price: "Custom",
-      description: "For large organizations with complex financial operations",
-      features: [
-        "Unlimited transactions",
-        "Custom payment workflows",
-        "Advanced compliance tools",
-        "Dedicated infrastructure",
-        "White-label solutions",
-        "Dedicated account manager",
-        "24/7 premium support"
-      ],
-      buttonText: "Contact Sales",
-      buttonVariant: "outline",
-      popular: false
-    }
-  ];
-  
+const ContactSales = () => {
   return (
-    <section id="pricing" className="w-full py-20 px-6 md:px-12 bg-background">
-      <div className="max-w-7xl mx-auto space-y-16">
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-medium tracking-tighter text-foreground">
-            Transparent pricing for every stage
+    <section id="contact-sales" className="w-full py-20 px-6 md:px-12 bg-background relative overflow-hidden">
+      {/* Background effects */}
+      <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/10 rounded-full blur-3xl opacity-20"></div>
+      
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="text-center space-y-6 max-w-4xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium">
+            <Users size={16} />
+            Ready to Transform Your Property Management?
+          </div>
+          <h2 className="text-3xl md:text-5xl font-medium tracking-tighter text-foreground">
+            Let's discuss your specific needs
           </h2>
-          <p className="text-muted-foreground text-lg">
-            Scale your financial operations with plans that grow with your business
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Every property portfolio is unique. Schedule a personalized demo with our team to see how Havia can be tailored to your specific requirements.
           </p>
         </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {plans.map((plan, index) => (
-            <div 
-              key={index}
-              className={`p-6 rounded-xl border flex flex-col h-full ${
-                plan.popular 
-                  ? "border-primary/50 cosmic-glow bg-card" 
-                  : "border-border cosmic-gradient bg-card"
-              } transition-all duration-300 relative`}
-            >
-              {plan.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-primary-foreground text-sm rounded-full font-medium">
-                  Most Popular
+
+        {/* Main CTA Card */}
+        <div className="max-w-4xl mx-auto">
+          <div className="p-8 md:p-12 rounded-2xl border border-border bg-card/80 backdrop-blur-sm relative overflow-hidden">
+            {/* Card background effect */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-32 translate-x-32"></div>
+            
+            <div className="relative z-10">
+              <div className="text-center mb-8">
+                <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">
+                  Schedule Your Personal Demo
+                </h3>
+                <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+                  Join hundreds of property managers who've transformed their operations with AI. 
+                  Book a 30-minute call to explore how Havia fits your workflow.
+                </p>
+              </div>
+
+              {/* Features grid */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div className="text-center p-4">
+                  <div className="h-12 w-12 rounded-full bg-muted/20 flex items-center justify-center mx-auto mb-3">
+                    <Calendar size={20} className="text-foreground/70" />
+                  </div>
+                  <h4 className="font-medium text-foreground mb-1">Personalized Demo</h4>
+                  <p className="text-sm text-muted-foreground">See Havia in action with your specific use cases</p>
                 </div>
-              )}
-              
-              <div className="mb-auto">
-                <h3 className="text-2xl font-medium tracking-tighter mb-1 text-foreground">{plan.name}</h3>
-                
-                <div className="mb-4">
-                  <div className="text-3xl font-bold tracking-tighter text-foreground">{plan.price}</div>
-                  {plan.period && <div className="text-sm text-muted-foreground">{plan.period}</div>}
+                <div className="text-center p-4">
+                  <div className="h-12 w-12 rounded-full bg-muted/20 flex items-center justify-center mx-auto mb-3">
+                    <MessageCircle size={20} className="text-foreground/70" />
+                  </div>
+                  <h4 className="font-medium text-foreground mb-1">Expert Consultation</h4>
+                  <p className="text-sm text-muted-foreground">Get insights on optimizing your property management</p>
                 </div>
-                
-                <p className="text-muted-foreground mb-6">{plan.description}</p>
-                
-                <div className="space-y-3 mb-8">
-                  {plan.features.map((feature, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                      <div className="h-5 w-5 rounded-full bg-primary/20 flex items-center justify-center text-primary">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M5 12L10 17L19 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                      </div>
-                      <span className="text-sm text-foreground">{feature}</span>
-                    </div>
-                  ))}
+                <div className="text-center p-4">
+                  <div className="h-12 w-12 rounded-full bg-muted/20 flex items-center justify-center mx-auto mb-3">
+                    <CheckCircle size={20} className="text-foreground/70" />
+                  </div>
+                  <h4 className="font-medium text-foreground mb-1">Custom Solution</h4>
+                  <p className="text-sm text-muted-foreground">Tailored implementation plan for your portfolio</p>
                 </div>
               </div>
-              
-              <div className="mt-6">
-                <Button 
-                  className={
-                    plan.buttonVariant === "default" 
-                      ? "w-full bg-primary text-primary-foreground hover:bg-primary/90" 
-                      : "w-full border-border text-foreground hover:bg-muted"
-                  }
-                  variant={plan.buttonVariant as "default" | "outline"}
+
+              {/* CTA Button */}
+              <div className="text-center">
+                <a 
+                  href="https://cal.com/aashrith-v/havia-sales" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-block"
                 >
-                  {plan.buttonText}
-                </Button>
+                  <Button 
+                    size="lg" 
+                    className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg px-8 py-4 h-auto font-medium"
+                  >
+                    <Calendar size={20} className="mr-2" />
+                    Schedule a Call with Sales Team
+                  </Button>
+                </a>
+                <p className="text-sm text-muted-foreground mt-3">
+                  30-minute call • No commitment required • Free consultation
+                </p>
               </div>
             </div>
-          ))}
+          </div>
         </div>
-        
-        <div className="text-center text-muted-foreground">
-          Have questions? <a href="#" className="text-primary hover:underline">Contact our sales team</a>
+
+        {/* Additional contact options */}
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="p-6 rounded-xl border border-border bg-card/50 backdrop-blur-sm text-center">
+            <Phone size={24} className="mx-auto mb-3 text-foreground/70" />
+            <h4 className="font-medium text-foreground mb-2">Prefer to Call?</h4>
+            <p className="text-sm text-muted-foreground mb-3">
+              Speak directly with our property management specialists
+            </p>
+            <p className="text-foreground font-medium">+1 478 818 6426</p>
+          </div>
+          
+          <div className="p-6 rounded-xl border border-border bg-card/50 backdrop-blur-sm text-center">
+            <MessageCircle size={24} className="mx-auto mb-3 text-foreground/70" />
+            <h4 className="font-medium text-foreground mb-2">Have Questions?</h4>
+            <p className="text-sm text-muted-foreground mb-3">
+              Send us your questions and we'll get back to you within 24 hours
+            </p>
+            <a href="mailto:sales@thehavia.com" className="text-primary hover:underline font-medium">
+              sales@thehavia.com
+            </a>
+          </div>
         </div>
       </div>
     </section>
   );
 };
 
-export default Pricing;
+export default ContactSales;

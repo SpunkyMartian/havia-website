@@ -2,9 +2,9 @@
 import React from 'react';
 import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
+import VoiceCallDemo from '@/components/VoiceCallDemo';
 import Features from '@/components/Features';
-import Testimonials from '@/components/Testimonials';
-import Pricing from '@/components/Pricing';
+import ContactSales from '@/components/Pricing';
 import Footer from '@/components/Footer';
 
 const Index = () => {
@@ -13,9 +13,9 @@ const Index = () => {
       <Header />
       <main>
         <HeroSection />
+        <VoiceCallDemo />
         <Features />
-        <Testimonials />
-        <Pricing />
+        <ContactSales />
       </main>
       <Footer />
     </div>

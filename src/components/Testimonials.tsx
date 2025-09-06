@@ -4,21 +4,21 @@ import React from 'react';
 const Testimonials = () => {
   const testimonials = [
     {
-      quote: "Our payment processing efficiency increased by 40% and transaction failures dropped to near zero. The automation features are game-changing.",
-      author: "Sarah Johnson",
-      position: "CFO at TechCorp",
+      quote: "Havia handles our after-hours calls perfectly. Tenants get immediate responses and our team can actually sleep. Our tenant satisfaction scores increased by 35%.",
+      author: "Sarah Martinez",
+      position: "Property Manager at Riverside Apartments",
       avatar: "bg-cosmic-light/30"
     },
     {
-      quote: "The real-time analytics and fraud detection capabilities have saved us millions. We can spot issues before they become problems.",
-      author: "Michael Chen",
-      position: "Head of Risk at FinanceFlow",
+      quote: "The AI maintenance triage is incredible. It correctly prioritizes urgent requests and routes them to the right vendors automatically. We save 15 hours per week.",
+      author: "David Kim",
+      position: "Operations Director at Metro Properties",
       avatar: "bg-cosmic-light/20"
     },
     {
-      quote: "Compliance used to be a nightmare. Now our regulatory reporting is automated and we're always audit-ready.",
-      author: "Leila Rodriguez",
-      position: "Operations Director at GlobalPay",
+      quote: "Managing 500+ units used to require a huge team. With Havia's AI assistant, we've streamlined everything while improving tenant experience.",
+      author: "Jennifer Thompson",
+      position: "CEO at Thompson Property Group",
       avatar: "bg-cosmic-light/40"
     }
   ];
@@ -31,10 +31,10 @@ const Testimonials = () => {
       <div className="max-w-7xl mx-auto space-y-16 relative z-10">
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-medium tracking-tighter text-foreground">
-            Trusted by finance teams worldwide
+            Trusted by property managers everywhere
           </h2>
           <p className="text-muted-foreground text-lg">
-            See how our platform transforms financial operations for businesses
+            See how Havia transforms property management operations for companies of all sizes
           </p>
         </div>
         

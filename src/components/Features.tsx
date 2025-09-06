@@ -1,58 +1,58 @@
 
 import React, { useState } from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { ChevronDown, Layers, Grid3x3, ListCheck, BookOpen, Star, LayoutDashboard } from "lucide-react";
+import { ChevronDown, Phone, Wrench, Calendar, MessageCircle, UserCheck, Building2 } from "lucide-react";
 
 const Features = () => {
   const [openFeature, setOpenFeature] = useState<number | null>(null);
   
   const features = [
     {
-      title: "Payment Automation",
-      description: "Automate payment processing and reconciliation to reduce manual errors and improve efficiency.",
-      expandedDescription: "Set up automated payment workflows with custom approval chains. Schedule recurring payments, automate invoice processing, and create conditional rules for different transaction types. Reduce manual intervention and ensure compliance with financial regulations.",
+      title: "After Hours Call Service",
+      description: "24/7 AI-powered call handling for tenant inquiries, emergencies, and maintenance requests.",
+      expandedDescription: "Never miss a tenant call again. Our AI assistant handles after-hours calls with natural conversation, logs all interactions, and escalates emergencies appropriately. Provide instant responses to common questions while ensuring urgent matters reach the right people immediately.",
       icon: (
-        <Layers size={24} className="text-cosmic-accent" />
+        <Phone size={24} className="text-cosmic-accent" />
       )
     },
     {
-      title: "Real-time Analytics",
-      description: "Monitor financial performance with real-time dashboards and comprehensive reporting.",
-      expandedDescription: "Track key financial metrics with customizable dashboards. Monitor cash flow, payment volumes, and transaction success rates in real-time. Generate detailed reports for stakeholders and identify trends before they impact your business.",
+      title: "Maintenance Triage & Coordination",
+      description: "Smart maintenance request processing with automatic vendor routing and priority assessment.",
+      expandedDescription: "AI automatically categorizes maintenance requests by urgency and type, routes to appropriate vendors, schedules appointments, and tracks progress. Reduce response times and ensure tenant satisfaction with intelligent maintenance coordination.",
       icon: (
-        <Grid3x3 size={24} className="text-cosmic-accent" />
+        <Wrench size={24} className="text-cosmic-accent" />
       )
     },
     {
-      title: "Risk Management",
-      description: "Advanced fraud detection and risk assessment tools to protect your business.",
-      expandedDescription: "Utilize machine learning algorithms to detect suspicious transactions and prevent fraud. Set up custom risk rules, monitor transaction patterns, and receive instant alerts for unusual activity. Protect your business with enterprise-grade security measures.",
+      title: "Appointment Scheduler",
+      description: "Automated scheduling for property showings, inspections, and maintenance appointments.",
+      expandedDescription: "Streamline your scheduling with AI that coordinates between tenants, prospects, vendors, and your team. Handle lease renewals, property showings, maintenance visits, and inspections with smart calendar management and automatic confirmations.",
       icon: (
-        <LayoutDashboard size={24} className="text-cosmic-accent" />
+        <Calendar size={24} className="text-cosmic-accent" />
       )
     },
     {
-      title: "Compliance Tools",
-      description: "Built-in compliance features to meet regulatory requirements effortlessly.",
-      expandedDescription: "Stay compliant with financial regulations across multiple jurisdictions. Automated KYC/AML checks, transaction monitoring, and regulatory reporting. Generate audit trails and maintain documentation to meet compliance standards.",
+      title: "Front Desk Receptionist",
+      description: "Virtual receptionist for tenant communications, lease inquiries, and general support.",
+      expandedDescription: "Your AI receptionist handles routine tenant communications, answers policy questions, processes service requests, and provides property information. Maintain professional communication 24/7 while freeing up your staff for higher-value tasks.",
       icon: (
-        <ListCheck size={24} className="text-cosmic-accent" />
+        <MessageCircle size={24} className="text-cosmic-accent" />
       )
     },
     {
-      title: "Multi-currency Support",
-      description: "Process payments in multiple currencies with real-time exchange rates.",
-      expandedDescription: "Accept and process payments in over 150 currencies with competitive exchange rates. Automatic currency conversion, hedging tools, and multi-currency accounting. Expand your business globally with seamless international payment processing.",
+      title: "Virtual Executive Assistant",
+      description: "AI assistant for administrative tasks, documentation, and property management workflows.",
+      expandedDescription: "Automate routine administrative work including lease documentation, compliance tracking, vendor management, and reporting. Your AI assistant handles data entry, generates reports, and manages workflows so you can focus on strategic decisions.",
       icon: (
-        <Star size={24} className="text-cosmic-accent" />
+        <UserCheck size={24} className="text-cosmic-accent" />
       )
     },
     {
-      title: "API Integration",
-      description: "Powerful APIs for seamless integration with your existing financial systems.",
-      expandedDescription: "Connect with your ERP, accounting software, and banking systems through our comprehensive APIs. Real-time webhooks, detailed documentation, and SDKs for popular programming languages. Build custom integrations that fit your unique business needs.",
+      title: "Multi-Property Management",
+      description: "Centralized management platform for residential, commercial, and mixed-use properties.",
+      expandedDescription: "Manage multiple properties from a single dashboard. Track performance metrics across your portfolio, standardize processes, and maintain consistency in tenant experience. Scale your operations efficiently with unified property management.",
       icon: (
-        <BookOpen size={24} className="text-cosmic-accent" />
+        <Building2 size={24} className="text-cosmic-accent" />
       )
     }
   ];
@@ -66,10 +66,10 @@ const Features = () => {
       <div className="max-w-7xl mx-auto space-y-12">
         <div className="text-center space-y-3 max-w-3xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-medium tracking-tighter">
-            Everything your business needs
+            AI-powered property management services
           </h2>
           <p className="text-cosmic-muted text-lg">
-            Comprehensive fintech solutions to streamline your financial operations and drive growth
+            Comprehensive automation tools designed for property managers who want to focus on their residents
           </p>
         </div>
         

@@ -4,150 +4,132 @@ import { useToast } from "@/hooks/use-toast";
 import TaskColumn, { Column } from './TaskColumn';
 import { Task } from './TaskCard';
 
-// Initial data for the task board
+// Initial data for the maintenance board
 const initialColumns: Column[] = [
   {
-    id: 'todo',
-    title: 'To Do',
+    id: 'received',
+    title: 'Received',
     color: 'muted',
     tasks: [
       {
-        id: 't1',
-        title: 'Update landing page hero section',
-        description: 'Review new design mockups and update copy',
-        tag: { color: 'purple', label: 'Design' },
-        dueDate: 'May 20',
-        assignees: 2,
-        progress: { completed: 3, total: 5 }
+        id: 'm1',
+        title: 'Leaky faucet - Apt 3B',
+        description: 'Kitchen sink faucet dripping constantly',
+        tag: { color: 'blue', label: 'Plumbing' },
+        dueDate: 'Today',
+        assignees: 1,
+        progress: { completed: 0, total: 3 }
       },
       {
-        id: 't2',
-        title: 'Social media campaign planning',
-        description: 'Outline Q2 campaign goals and content calendar',
-        tag: { color: 'accent', label: 'Marketing' },
-        dueDate: 'May 22',
+        id: 'm2',
+        title: 'HVAC not cooling - Apt 7A',
+        description: 'Air conditioning unit not working properly',
+        tag: { color: 'red', label: 'HVAC' },
+        dueDate: 'Today',
         assignees: 1,
         progress: { completed: 0, total: 4 }
       },
       {
-        id: 't3',
-        title: 'Set up automated testing',
-        description: 'Configure CI/CD pipeline for test automation',
-        tag: { color: 'blue', label: 'Development' },
-        dueDate: 'May 24',
-        assignees: 2,
-        progress: { completed: 0, total: 6 }
+        id: 'm3',
+        title: 'Light fixture replacement',
+        description: 'Hallway light fixture needs replacement',
+        tag: { color: 'yellow', label: 'Electrical' },
+        dueDate: 'Tomorrow',
+        assignees: 1,
+        progress: { completed: 0, total: 2 }
+      },
+    ]
+  },
+  {
+    id: 'assigned',
+    title: 'Assigned',
+    color: 'blue',
+    tasks: [
+      {
+        id: 'm4',
+        title: 'Dishwasher repair - Apt 5C',
+        description: 'Unit not draining properly, needs service',
+        tag: { color: 'green', label: 'Appliance' },
+        dueDate: 'Today',
+        assignees: 1,
+        progress: { completed: 1, total: 3 }
       },
       {
-        id: 't4',
-        title: 'Create brand style guide',
-        description: 'Document colors, typography, and UI components',
-        tag: { color: 'purple', label: 'Design' },
-        dueDate: 'May 25',
+        id: 'm5',
+        title: 'Carpet cleaning - Unit 12B',
+        description: 'Pre-move-in deep cleaning scheduled',
+        tag: { color: 'purple', label: 'Cleaning' },
+        dueDate: 'Tomorrow',
         assignees: 1,
-        progress: { completed: 0, total: 3 }
+        progress: { completed: 1, total: 2 }
+      },
+      {
+        id: 'm6',
+        title: 'Smoke detector battery',
+        description: 'Replace batteries in all units on floor 3',
+        tag: { color: 'red', label: 'Safety' },
+        dueDate: 'This Week',
+        assignees: 1,
+        progress: { completed: 2, total: 8 }
       }
     ]
   },
   {
     id: 'in-progress',
     title: 'In Progress',
-    color: 'blue',
-    tasks: [
-      {
-        id: 't5',
-        title: 'API integration with payment gateway',
-        description: 'Connect payment processor and test transactions',
-        tag: { color: 'blue', label: 'Development' },
-        dueDate: 'May 18',
-        assignees: 1,
-        progress: { completed: 2, total: 3 }
-      },
-      {
-        id: 't6',
-        title: 'SEO optimization',
-        description: 'Improve meta descriptions and keywords across site',
-        tag: { color: 'accent', label: 'Marketing' },
-        dueDate: 'May 19',
-        assignees: 2,
-        progress: { completed: 5, total: 8 }
-      },
-      {
-        id: 't7',
-        title: 'Mobile responsive design',
-        description: 'Optimize UI for tablets and mobile devices',
-        tag: { color: 'purple', label: 'Design' },
-        dueDate: 'May 17',
-        assignees: 1,
-        progress: { completed: 3, total: 4 }
-      }
-    ]
-  },
-  {
-    id: 'in-review',
-    title: 'In Review',
     color: 'amber',
     tasks: [
       {
-        id: 't8',
-        title: 'Email newsletter content',
-        description: 'Review draft and provide feedback',
-        tag: { color: 'accent', label: 'Marketing' },
-        dueDate: 'May 15',
+        id: 'm7',
+        title: 'Boiler maintenance - Building A',
+        description: 'Annual boiler inspection and tune-up',
+        tag: { color: 'red', label: 'HVAC' },
+        dueDate: 'Today',
         assignees: 1,
-        progress: { completed: 4, total: 5 }
+        progress: { completed: 2, total: 4 }
       },
       {
-        id: 't9',
-        title: 'User authentication system',
-        description: 'Code review for login and registration flows',
-        tag: { color: 'blue', label: 'Development' },
-        dueDate: 'May 16',
-        assignees: 2,
-        progress: { completed: 6, total: 6 }
-      },
-      {
-        id: 't10',
-        title: 'Icon set redesign',
-        description: 'Review updated icon set for consistent branding',
-        tag: { color: 'purple', label: 'Design' },
-        dueDate: 'May 14',
+        id: 'm8',
+        title: 'Window repair - Apt 8D',
+        description: 'Broken window latch needs replacement',
+        tag: { color: 'blue', label: 'Maintenance' },
+        dueDate: 'Yesterday',
         assignees: 1,
-        progress: { completed: 12, total: 12 }
+        progress: { completed: 1, total: 2 }
       }
     ]
   },
   {
     id: 'completed',
     title: 'Completed',
-    color: 'accent',
+    color: 'green',
     tasks: [
       {
-        id: 't11',
-        title: 'Create user flow diagrams',
-        description: 'Document onboarding process for new users',
-        tag: { color: 'purple', label: 'Design' },
-        dueDate: 'May 10',
+        id: 'm9',
+        title: 'Bathroom faucet - Apt 4A',
+        description: 'Replaced leaky bathroom faucet',
+        tag: { color: 'blue', label: 'Plumbing' },
+        dueDate: 'Yesterday',
         assignees: 1,
-        progress: { completed: 5, total: 5 }
+        progress: { completed: 3, total: 3 }
       },
       {
-        id: 't12',
-        title: 'Setup analytics tracking',
-        description: 'Implement event tracking across main user flows',
-        tag: { color: 'blue', label: 'Development' },
+        id: 'm10',
+        title: 'Pest control - Floor 2',
+        description: 'Monthly pest control treatment completed',
+        tag: { color: 'yellow', label: 'Pest Control' },
         dueDate: 'May 9',
         assignees: 1,
         progress: { completed: 4, total: 4 }
       },
       {
-        id: 't13',
-        title: 'Competitive analysis report',
-        description: 'Research competitors and document findings',
-        tag: { color: 'accent', label: 'Marketing' },
+        id: 'm11',
+        title: 'Lock replacement - Unit 6B',
+        description: 'Replaced broken deadbolt lock',
+        tag: { color: 'red', label: 'Security' },
         dueDate: 'May 8',
-        assignees: 2,
-        progress: { completed: 7, total: 7 }
+        assignees: 1,
+        progress: { completed: 2, total: 2 }
       }
     ]
   }
