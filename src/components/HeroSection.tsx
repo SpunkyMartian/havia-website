@@ -28,17 +28,17 @@ const HeroSection = () => {
         <div className="flex justify-center">
           <span className="inline-flex items-center gap-2 px-3 py-1 text-xs font-medium rounded-full bg-muted text-primary">
             <span className="flex h-2 w-2 rounded-full bg-primary"></span>
-            AI-powered property management
+            AI maintenance assistant
             <Loader className="h-3 w-3 animate-spin text-primary" />
           </span>
         </div>
         
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-medium tracking-tighter text-balance text-foreground">
-          Property management that <span className="text-foreground">never sleeps</span>
+          Solve maintenance issues <span className="text-foreground">faster, with fewer calls</span>
         </h1>
         
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto text-balance">
-          AI-native platform that handles after-hours calls, maintenance coordination, and tenant communications. Let your property managers focus on what matters most - serving residents.
+          AI triage and vendor coordination that clears backlogs, keeps residents updated, and cuts night-time emergencies in half.
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6 items-center">

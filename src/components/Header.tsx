@@ -2,13 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import Logo from './Logo';
-import { Menu, X, CircleDot, LayoutDashboard, DollarSign, Sun, Moon } from 'lucide-react';
+import { Menu, X, Home, Monitor, LayoutDashboard, Settings, TrendingUp, Phone, Sun, Moon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Switch } from '@/components/ui/switch';
 
 const Header = () => {
-  const [activePage, setActivePage] = useState('features');
+  const [activePage, setActivePage] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false); // Default to light mode
   
@@ -26,23 +26,33 @@ const Header = () => {
   const handleNavClick = (page: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     setActivePage(page);
-    const element = document.getElementById(page);
-    if (element) {
-      // Customize offset for each section
-      const offsets = {
-        'features': 60,        // Services section offset
-        'dashboard': 120,      // Demo section offset  
-        'contact-sales': 50    // Contact Sales section offset
-      };
-      
-      const headerOffset = offsets[page as keyof typeof offsets] || 100;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      
+
+    if (page === 'home') {
       window.scrollTo({
-        top: offsetPosition,
+        top: 0,
         behavior: 'smooth'
       });
+    } else {
+      const element = document.getElementById(page);
+      if (element) {
+        // Customize offset for each section
+        const offsets = {
+          'demo': 120,           // Demo section offset
+          'dashboard': -40,      // Dashboard section offset
+          'services': 50,        // Services section offset
+          'results': 50,         // Results section offset
+          'contact-sales': 40    // Contact Sales section offset
+        };
+
+        const headerOffset = offsets[page as keyof typeof offsets] || 100;
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+      }
     }
     setMobileMenuOpen(false);
   };
@@ -74,35 +84,65 @@ const Header = () => {
         <nav className="hidden md:flex items-center absolute left-1/2 transform -translate-x-1/2">
           <div className="rounded-full px-1 py-1 backdrop-blur-md bg-background/80 border border-border shadow-lg">
             <ToggleGroup type="single" value={activePage} onValueChange={(value) => value && setActivePage(value)}>
-              <ToggleGroupItem 
-                value="dashboard" 
+              <ToggleGroupItem
+                value="home"
+                className={cn(
+                  "px-4 py-2 rounded-full transition-colors relative",
+                  activePage === 'home' ? 'text-accent-foreground bg-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                )}
+                onClick={handleNavClick('home')}
+              >
+                <Home size={16} className="inline-block mr-1.5" /> Home
+              </ToggleGroupItem>
+              <ToggleGroupItem
+                value="demo"
+                className={cn(
+                  "px-4 py-2 rounded-full transition-colors relative",
+                  activePage === 'demo' ? 'text-accent-foreground bg-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                )}
+                onClick={handleNavClick('dashboard')}
+              >
+                <Monitor size={16} className="inline-block mr-1.5" /> Demo
+              </ToggleGroupItem>
+              <ToggleGroupItem
+                value="dashboard"
                 className={cn(
                   "px-4 py-2 rounded-full transition-colors relative",
                   activePage === 'dashboard' ? 'text-accent-foreground bg-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                 )}
                 onClick={handleNavClick('dashboard')}
               >
-                <LayoutDashboard size={16} className="inline-block mr-1.5" /> Demo
+                <LayoutDashboard size={16} className="inline-block mr-1.5" /> Dashboard
               </ToggleGroupItem>
-              <ToggleGroupItem 
-                value="features"
+              <ToggleGroupItem
+                value="services"
                 className={cn(
                   "px-4 py-2 rounded-full transition-colors relative",
-                  activePage === 'features' ? 'text-accent-foreground bg-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                  activePage === 'services' ? 'text-accent-foreground bg-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                 )}
-                onClick={handleNavClick('features')}
+                onClick={handleNavClick('services')}
               >
-                <CircleDot size={16} className="inline-block mr-1.5" /> Services
+                <Settings size={16} className="inline-block mr-1.5" /> Services
               </ToggleGroupItem>
-              <ToggleGroupItem 
-                value="contact-sales" 
+              <ToggleGroupItem
+                value="results"
                 className={cn(
                   "px-4 py-2 rounded-full transition-colors relative",
+                  activePage === 'results' ? 'text-accent-foreground bg-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                )}
+                onClick={handleNavClick('results')}
+              >
+                <TrendingUp size={16} className="inline-block mr-1.5" /> Results
+              </ToggleGroupItem>
+              <ToggleGroupItem
+                value="contact-sales"
+                className={cn(
+                  "px-4 py-2 rounded-full transition-colors relative whitespace-nowrap",
                   activePage === 'contact-sales' ? 'text-accent-foreground bg-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                 )}
                 onClick={handleNavClick('contact-sales')}
               >
-                <DollarSign size={16} className="inline-block mr-1.5" /> Contact Sales
+                <Phone size={16} className="inline-block mr-1.5" /> Contact Sales
               </ToggleGroupItem>
             </ToggleGroup>
           </div>
@@ -112,32 +152,59 @@ const Header = () => {
         {mobileMenuOpen && (
           <div className="md:hidden absolute top-20 left-4 right-4 bg-background/95 backdrop-blur-md py-4 px-6 border border-border rounded-2xl shadow-lg z-50">
             <div className="flex flex-col gap-4">
-              <a 
-                href="#dashboard" 
+              <a
+                href="#home"
+                className={`px-3 py-2 text-sm rounded-md transition-colors ${
+                  activePage === 'home' ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                }`}
+                onClick={handleNavClick('home')}
+              >
+                <Home size={16} className="inline-block mr-1.5" /> Home
+              </a>
+              <a
+                href="#demo"
+                className={`px-3 py-2 text-sm rounded-md transition-colors ${
+                  activePage === 'demo' ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                }`}
+                onClick={handleNavClick('dashboard')}
+              >
+                <Monitor size={16} className="inline-block mr-1.5" /> Demo
+              </a>
+              <a
+                href="#dashboard"
                 className={`px-3 py-2 text-sm rounded-md transition-colors ${
                   activePage === 'dashboard' ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                 }`}
                 onClick={handleNavClick('dashboard')}
               >
-                <LayoutDashboard size={16} className="inline-block mr-1.5" /> Demo
+                <LayoutDashboard size={16} className="inline-block mr-1.5" /> Dashboard
               </a>
-              <a 
-                href="#features" 
+              <a
+                href="#services"
                 className={`px-3 py-2 text-sm rounded-md transition-colors ${
-                  activePage === 'features' ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                  activePage === 'services' ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                 }`}
-                onClick={handleNavClick('features')}
+                onClick={handleNavClick('services')}
               >
-                <CircleDot size={16} className="inline-block mr-1.5" /> Services
+                <Settings size={16} className="inline-block mr-1.5" /> Services
               </a>
-              <a 
-                href="#contact-sales" 
+              <a
+                href="#results"
                 className={`px-3 py-2 text-sm rounded-md transition-colors ${
+                  activePage === 'results' ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                }`}
+                onClick={handleNavClick('results')}
+              >
+                <TrendingUp size={16} className="inline-block mr-1.5" /> Results
+              </a>
+              <a
+                href="#contact-sales"
+                className={`px-3 py-2 text-sm rounded-md transition-colors whitespace-nowrap ${
                   activePage === 'contact-sales' ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                 }`}
                 onClick={handleNavClick('contact-sales')}
               >
-                <DollarSign size={16} className="inline-block mr-1.5" /> Contact Sales
+                <Phone size={16} className="inline-block mr-1.5" /> Contact Sales
               </a>
               
               {/* Add theme toggle for mobile */}

@@ -8,49 +8,33 @@ const Features = () => {
   
   const features = [
     {
-      title: "After Hours Call Service",
-      description: "24/7 AI-powered call handling for tenant inquiries, emergencies, and maintenance requests.",
-      expandedDescription: "Never miss a tenant call again. Our AI assistant handles after-hours calls with natural conversation, logs all interactions, and escalates emergencies appropriately. Provide instant responses to common questions while ensuring urgent matters reach the right people immediately.",
-      icon: (
-        <Phone size={24} className="text-cosmic-accent" />
-      )
-    },
-    {
-      title: "Maintenance Triage & Coordination",
-      description: "Smart maintenance request processing with automatic vendor routing and priority assessment.",
-      expandedDescription: "AI automatically categorizes maintenance requests by urgency and type, routes to appropriate vendors, schedules appointments, and tracks progress. Reduce response times and ensure tenant satisfaction with intelligent maintenance coordination.",
+      title: "Triage & Prioritization",
+      description: "Urgent issues flagged instantly",
+      expandedDescription: "AI captures maintenance requests 24/7, automatically categorizes by urgency (HVAC vs. plumbing vs. cosmetic), and flags true emergencies. Supervisors see a priority list instead of chaos, spending time only on exceptions that need human judgment.",
       icon: (
         <Wrench size={24} className="text-cosmic-accent" />
       )
     },
     {
-      title: "Appointment Scheduler",
-      description: "Automated scheduling for property showings, inspections, and maintenance appointments.",
-      expandedDescription: "Streamline your scheduling with AI that coordinates between tenants, prospects, vendors, and your team. Handle lease renewals, property showings, maintenance visits, and inspections with smart calendar management and automatic confirmations.",
-      icon: (
-        <Calendar size={24} className="text-cosmic-accent" />
-      )
-    },
-    {
-      title: "Front Desk Receptionist",
-      description: "Virtual receptionist for tenant communications, lease inquiries, and general support.",
-      expandedDescription: "Your AI receptionist handles routine tenant communications, answers policy questions, processes service requests, and provides property information. Maintain professional communication 24/7 while freeing up your staff for higher-value tasks.",
-      icon: (
-        <MessageCircle size={24} className="text-cosmic-accent" />
-      )
-    },
-    {
-      title: "Virtual Executive Assistant",
-      description: "AI assistant for administrative tasks, documentation, and property management workflows.",
-      expandedDescription: "Automate routine administrative work including lease documentation, compliance tracking, vendor management, and reporting. Your AI assistant handles data entry, generates reports, and manages workflows so you can focus on strategic decisions.",
+      title: "Vendor Dispatch",
+      description: "Jobs routed & confirmed without phone tag",
+      expandedDescription: "Requests automatically routed to preferred vendors with real-time accept/decline tracking. No more calling 3 plumbers to see who's available - the system shows confirmed assignments instantly, eliminating endless back-and-forth communications.",
       icon: (
         <UserCheck size={24} className="text-cosmic-accent" />
       )
     },
     {
-      title: "Multi-Property Management",
-      description: "Centralized management platform for residential, commercial, and mixed-use properties.",
-      expandedDescription: "Manage multiple properties from a single dashboard. Track performance metrics across your portfolio, standardize processes, and maintain consistency in tenant experience. Scale your operations efficiently with unified property management.",
+      title: "Resident Updates",
+      description: "Automatic status texts, fewer follow-ups",
+      expandedDescription: "Residents receive automated status updates ('Vendor confirmed for tomorrow 9 AM') so they don't call back repeatedly. Supervisors get fewer angry voicemails and residents feel heard throughout the entire maintenance process.",
+      icon: (
+        <MessageCircle size={24} className="text-cosmic-accent" />
+      )
+    },
+    {
+      title: "Reporting Dashboard",
+      description: "KPIs supervisors can share with leadership",
+      expandedDescription: "Real-time dashboard shows mean time to respond, completion rates, and vendor SLA compliance. Supervisors can hand metrics to leadership in 2 clicks instead of manually compiling ticket counts and resolution times from spreadsheets.",
       icon: (
         <Building2 size={24} className="text-cosmic-accent" />
       )
@@ -66,14 +50,14 @@ const Features = () => {
       <div className="max-w-7xl mx-auto space-y-12">
         <div className="text-center space-y-3 max-w-3xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-medium tracking-tighter">
-            AI-powered property management services
+            Maintenance coordination that actually works
           </h2>
           <p className="text-cosmic-muted text-lg">
-            Comprehensive automation tools designed for property managers who want to focus on their residents
+            Turn your maintenance backlog into a streamlined priority system with AI triage and automated vendor dispatch
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {features.map((feature, index) => (
             <Collapsible
               key={index}
