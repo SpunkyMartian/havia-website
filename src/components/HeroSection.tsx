@@ -15,7 +15,7 @@ const HeroSection = () => {
     // Redirect to Google form for waitlist signup
     window.open('https://docs.google.com/forms/d/e/1FAIpQLSffbrpEIgngYFBmKMrQmRWYlpCb4WvboDfxSJXQ-PjJbXvWjw/viewform?usp=header', '_blank', 'noopener,noreferrer');
   };
-  return <section className="relative w-full py-12 md:py-20 px-6 md:px-12 flex flex-col items-center justify-center overflow-hidden bg-background">
+  return <section className="relative w-full py-12 md:py-18 px-6 md:px-12 flex flex-col items-center justify-center overflow-hidden bg-background">
       {/* Cosmic particle effect (background dots) */}
       <div className="absolute inset-0 cosmic-grid opacity-30"></div>
       
@@ -26,19 +26,24 @@ const HeroSection = () => {
       
       <div className={`relative z-10 max-w-4xl text-center space-y-6 transition-all duration-700 transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
         <div className="flex justify-center">
-          <span className="inline-flex items-center gap-2 px-3 py-1 text-xs font-medium rounded-full bg-muted text-primary">
-            <span className="flex h-2 w-2 rounded-full bg-primary"></span>
-            AI maintenance assistant
-            <Loader className="h-3 w-3 animate-spin text-primary" />
-          </span>
+          <a
+            href="https://www.joinef.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Button variant="outline" className="inline-flex items-center gap-2 px-3 py-1 text-xs font-medium rounded-full bg-muted text-primary hover:bg-muted hover:text-primary active:bg-muted active:text-primary focus:bg-muted focus:text-primary pointer-events-auto">
+              <span className="flex h-2 w-2 rounded-full bg-primary"></span>
+              Backed by Entrepreneurs First
+            </Button>
+          </a>
         </div>
         
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-medium tracking-tighter text-balance text-foreground">
-          Solve maintenance issues <span className="text-foreground">faster, with fewer calls</span>
+          Streamline Maintenance and Reduce Response Times
         </h1>
         
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto text-balance">
-          AI triage and vendor coordination that clears backlogs, keeps residents updated, and cuts night-time emergencies in half.
+          24/7 AI triage and vendor coordination that reduces costs, keeps residents updated, cuts after-hours emergencies in half.
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6 items-center">

@@ -17,7 +17,7 @@ const HeroSectionClean = () => {
   };
 
   return (
-    <section className="relative w-full py-32 md:py-48 px-8 md:px-16 flex flex-col items-center justify-center overflow-hidden bg-background">
+    <section className="relative w-full py-30 md:py-44 px-8 md:px-16 flex flex-col items-center justify-center overflow-hidden bg-background">
       {/* Cosmic particle effect (background dots) */}
       <div className="absolute inset-0 cosmic-grid opacity-30"></div>
 
@@ -28,19 +28,24 @@ const HeroSectionClean = () => {
 
       <div className={`relative z-10 max-w-5xl text-center space-y-12 transition-all duration-700 transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
         <div className="flex justify-center">
-          <span className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full bg-muted text-primary">
-            <span className="flex h-2 w-2 rounded-full bg-primary"></span>
-            AI maintenance assistant
-            <Loader className="h-3 w-3 animate-spin text-primary" />
-          </span>
+          <a
+            href="https://www.joinef.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Button variant="outline" className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full bg-muted text-primary hover:bg-muted hover:text-primary active:bg-muted active:text-primary focus:bg-muted focus:text-primary pointer-events-auto">
+              <span className="flex h-2 w-2 rounded-full bg-primary"></span>
+              Backed by Entrepreneurs First
+            </Button>
+          </a>
         </div>
 
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tighter text-balance text-foreground leading-tight">
-          From <span className="text-primary">complaint to complete</span>, Maintenance without the mayhem
+          Streamline Maintenance and Reduce Response Times
         </h1>
 
         <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto text-balance leading-relaxed">
-          AI triage and vendor coordination that clears backlogs, keeps residents updated, and cuts night-time emergencies in half.
+          24/7 AI triage and vendor coordination that reduces costs, keeps residents updated, cuts after-hours emergencies in half.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-6 justify-center pt-12 items-center">

@@ -9,7 +9,7 @@ const Logo = () => {
         <Building2 size={16} className="text-primary-foreground" />
       </div>
       <span className="text-xl font-semibold tracking-tight text-foreground">
-        Havia
+        The Havia
       </span>
     </div>
   );

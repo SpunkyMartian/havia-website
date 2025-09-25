@@ -2,6 +2,9 @@ import React from 'react';
 import { Clock, AlertTriangle, HelpCircle, Users, CheckCircle, ClipboardList, Database, Zap, Heart } from 'lucide-react';
 
 const KPIsSection = () => {
+  // Feature flag to control visibility of the "Every Challenge Mapped" section
+  const showChallengesSection = false;
+
   const challenges = [
     {
       title: "Time to Response",
@@ -67,6 +70,11 @@ const KPIsSection = () => {
       icon: <Heart size={24} className="text-primary" />
     }
   ];
+
+  // Conditionally render the section based on feature flag
+  if (!showChallengesSection) {
+    return null;
+  }
 
   return (
     <section id="services" className="relative w-full py-16 md:py-24 px-6 md:px-12 overflow-hidden bg-background">

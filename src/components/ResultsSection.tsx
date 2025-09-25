@@ -37,40 +37,42 @@ const ResultsSection = () => {
         setIsTransitioning(true);
         setAnimationProgress(0);
         setTimeout(() => {
-          setCurrentChart((prev) => (prev + 1) % 3);
+          const nextChart = (currentChart + 1) % 3;
+          setCurrentChart(nextChart);
           setTimeout(() => {
             setIsTransitioning(false);
             // Start tick-by-tick animation with smooth transitions
             let progress = 0;
+            const maxProgress = chartData[nextChart]?.data.length || 9;
             const tickInterval = setInterval(() => {
               progress += 1;
               setAnimationProgress(progress);
-              if (progress >= 9) {
+              if (progress >= maxProgress) {
                 clearInterval(tickInterval);
               }
-            }, 120);
+            }, 80); // Faster animation for more data points
           }, 50);
         }, 250);
-      }, 4000); // Increased to 4 seconds to allow for animation
+      }, 6000); // Increased to 6 seconds to allow for longer animation
       return () => clearInterval(interval);
     }
-  }, [isVisible]);
+  }, [isVisible, currentChart]);
 
   const chartData = [
     {
       title: "Response Time",
-      type: "line",
-      data: [85, 82, 88, 84, 81, 35, 28, 25, 22]
+      type: "bar",
+      data: [120, 115, 123, 119, 118, 117, 121, 125, 123, 120, 100, 88, 90, 70, 55, 40, 33, 25, 18, 12, 10, 9, 11, 12, 8]
     },
     {
       title: "Cost Efficiency",
       type: "bar",
-      data: [70, 72, 68, 71, 69, 45, 35, 25, 20]
+      data: [100, 98, 99, 101, 95, 98, 102, 101, 99, 100, 95, 90, 75, 50, 40, 35, 22, 18, 15, 12, 10, 9, 11, 10]
     },
     {
       title: "Satisfaction",
       type: "line",
-      data: [42, 40, 38, 41, 39, 65, 75, 82, 88]
+      data: [4.00, 4.11, 4.12, 3.97, 4.06, 3.85, 3.89, 3.94, 4.05, 4.12, 4.18, 4.34, 4.56, 4.78, 4.84, 4.89, 4.92, 4.94, 4.95, 4.95, 4.90, 4.95, 4.90, 4.91, 4.97]
     }
   ];
 
@@ -78,19 +80,19 @@ const ResultsSection = () => {
     {
       value: "60%",
       label: "Faster & More Efficient Operations",
-      description: "We shrink response times by over half through instant acknowledgment, intelligent triage, and 24/7 coverage. Automated vendor follow-ups and real-time status updates eliminate bottlenecks, so managers resolve issues faster, tenants feel reassured, and nothing slips through the cracks.",
+      description: "Automated vendor follow-ups and real-time status updates eliminate bottlenecks, so managers resolve issues faster, tenants feel reassured, and nothing slips through the cracks.",
       icon: <Zap size={32} className="text-primary" />
     },
     {
       value: <>1/10<sup>th</sup></>,
       label: "Cost & Higher Productivity",
-      description: "By replacing manual maintenance coordinators with automation, we cut overhead dramatically. Our system handles intake, triage, and updates at a fraction of the cost, delivering ten times more productivity without the payroll burden.",
+      description: "Without compromising on quality, we are able to do it at a fraction of cost with AI and do it 24/7 as machines never sleep. Pure productivity without the payroll burden.",
       icon: <DollarSign size={32} className="text-primary" />
     },
     {
       value: "2x",
       label: "Happier Tenants & Stronger Vendor Relations",
-      description: "Twice the satisfaction: tenants enjoy transparent updates and faster fixes, while vendors benefit from smoother scheduling and clearer prep. Our data-driven decision making matches the best vendor to each property and problem, leaving everyone happier and relationships stronger.",
+      description: "Our data-driven decision making matches the best vendor to each property and problem, leaving everyone happier and relationships stronger.",
       icon: <Heart size={32} className="text-primary" />
     }
   ];
@@ -101,17 +103,13 @@ const ResultsSection = () => {
         {/* Section heading */}
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-medium tracking-tighter">
-            Results that matter to supervisors
+            Results that Matter to Property Managers
           </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Left half - Charts */}
           <div className="space-y-6">
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Proven metrics from property management teams using Havia's maintenance coordination system across residential and commercial properties.
-            </p>
-
             {/* Chart Container */}
             <div className="bg-background border border-border rounded-2xl p-6 shadow-sm overflow-hidden">
               <style jsx>{`
@@ -148,15 +146,15 @@ const ResultsSection = () => {
                 {chartData[currentChart].type === "line" ? (
                   /* Line Chart */
                   <div className="h-48 relative">
-                    <svg viewBox="0 0 440 150" className="w-full h-full">
+                    <svg viewBox={`0 0 ${chartData[currentChart].title === "Satisfaction" ? 800 : 440} 290`} className="w-full h-full">
                       {/* Grid lines */}
                       {[0, 1, 2, 3, 4].map((i) => (
                         <line
                           key={i}
                           x1="20"
-                          y1={30 + (i * 24)}
-                          x2="410"
-                          y2={30 + (i * 24)}
+                          y1={30 + (i * 60)}
+                          x2={chartData[currentChart].title === "Satisfaction" ? 780 : 410}
+                          y2={30 + (i * 60)}
                           stroke="currentColor"
                           strokeWidth="0.5"
                           className="text-muted"
@@ -165,10 +163,36 @@ const ResultsSection = () => {
                       ))}
 
                       {/* X axis */}
-                      <line x1="20" y1="130" x2="410" y2="130" stroke="currentColor" strokeWidth="1" className="text-muted-foreground" />
+                      <line x1="20" y1="270" x2={chartData[currentChart].title === "Satisfaction" ? 780 : 410} y2="270" stroke="currentColor" strokeWidth="1" className="text-muted-foreground" />
 
                       {/* Y axis */}
-                      <line x1="20" y1="30" x2="20" y2="130" stroke="currentColor" strokeWidth="1" className="text-muted-foreground" />
+                      <line x1="20" y1="30" x2="20" y2="270" stroke="currentColor" strokeWidth="1" className="text-muted-foreground" />
+
+                      {/* Y-axis labels */}
+                      {(() => {
+                        const isSatisfaction = chartData[currentChart].title === "Satisfaction";
+                        if (isSatisfaction) {
+                          // For satisfaction chart (3.5-5.0 scale) extended vertically
+                          return [4.0, 5.0].map((value, i) => {
+                            const y = 270 - (((value - 3.5) / (5.0 - 3.5)) * 240);
+                            return (
+                              <text key={i} x="15" y={y + 3} className="text-xs fill-muted-foreground" textAnchor="end">
+                                {value}
+                              </text>
+                            );
+                          });
+                        } else {
+                          // For other charts (0-100 scale) - extended vertically
+                          return [0, 25, 50, 75, 100].map((value, i) => {
+                            const y = 270 - ((value / 100) * 240); // Extended to 240px and positioned at bottom
+                            return (
+                              <text key={i} x="15" y={y + 3} className="text-xs fill-muted-foreground" textAnchor="end">
+                                {value}
+                              </text>
+                            );
+                          });
+                        }
+                      })()}
 
                       {/* Data line - only show up to current progress */}
                       {animationProgress > 1 && (
@@ -178,8 +202,18 @@ const ResultsSection = () => {
                           strokeWidth="3"
                           className="text-primary"
                           points={chartData[currentChart].data.slice(0, animationProgress).map((value, index) => {
-                            const x = 50 + (index * 40);
-                            const y = 130 - ((value / 100) * 100);
+                            const isSatisfaction = chartData[currentChart].title === "Satisfaction";
+                            const x = isSatisfaction ? 50 + (index * 30) : 50 + (index * 40);
+                            let y;
+                            if (isSatisfaction) {
+                              // Scale satisfaction data (3.5-5.0 range) but extend vertically to fill chart
+                              const minVal = 3.5;
+                              const maxVal = 5.0;
+                              // Use 240px height and position at bottom
+                              y = 270 - (((value - minVal) / (maxVal - minVal)) * 240);
+                            } else {
+                              y = 270 - ((value / 100) * 240); // Extended to 240px and positioned at bottom
+                            }
                             return `${x},${y}`;
                           }).join(' ')}
                         />
@@ -187,8 +221,18 @@ const ResultsSection = () => {
 
                       {/* Data points - only show up to current progress */}
                       {chartData[currentChart].data.slice(0, animationProgress).map((value, index) => {
-                        const x = 50 + (index * 40);
-                        const y = 130 - ((value / 100) * 100);
+                        const isSatisfaction = chartData[currentChart].title === "Satisfaction";
+                        const x = isSatisfaction ? 50 + (index * 30) : 50 + (index * 40);
+                        let y;
+                        if (isSatisfaction) {
+                          // Scale satisfaction data (3.5-5.0 range) but extend vertically to fill chart
+                          const minVal = 3.5;
+                          const maxVal = 5.0;
+                          // Use 240px height and position at bottom
+                          y = 270 - (((value - minVal) / (maxVal - minVal)) * 240);
+                        } else {
+                          y = 270 - ((value / 100) * 240); // Extended to 240px and positioned at bottom
+                        }
                         return (
                           <circle
                             key={index}
@@ -206,21 +250,21 @@ const ResultsSection = () => {
                       })}
 
                       {/* Axes labels */}
-                      <text x="220" y="145" className="text-xs fill-muted-foreground" textAnchor="middle">Time</text>
+                      <text x={chartData[currentChart].title === "Satisfaction" ? 400 : 220} y="285" className="text-xs fill-muted-foreground" textAnchor="middle">Time</text>
                     </svg>
                   </div>
                 ) : (
                   /* Bar Chart */
                   <div className="h-48 relative">
-                    <svg viewBox="0 0 440 150" className="w-full h-full">
+                    <svg viewBox={`0 0 ${(chartData[currentChart].title === "Response Time" || chartData[currentChart].title === "Cost Efficiency") ? 800 : 440} 290`} className="w-full h-full">
                       {/* Grid lines */}
                       {[0, 1, 2, 3, 4].map((i) => (
                         <line
                           key={i}
                           x1="20"
-                          y1={30 + (i * 24)}
-                          x2="410"
-                          y2={30 + (i * 24)}
+                          y1={30 + (i * 60)}
+                          x2={(chartData[currentChart].title === "Response Time" || chartData[currentChart].title === "Cost Efficiency") ? 780 : 410}
+                          y2={30 + (i * 60)}
                           stroke="currentColor"
                           strokeWidth="0.5"
                           className="text-muted"
@@ -229,16 +273,56 @@ const ResultsSection = () => {
                       ))}
 
                       {/* X axis */}
-                      <line x1="20" y1="130" x2="410" y2="130" stroke="currentColor" strokeWidth="1" className="text-muted-foreground" />
+                      <line x1="20" y1="270" x2={(chartData[currentChart].title === "Response Time" || chartData[currentChart].title === "Cost Efficiency") ? 780 : 410} y2="270" stroke="currentColor" strokeWidth="1" className="text-muted-foreground" />
 
                       {/* Y axis */}
-                      <line x1="20" y1="30" x2="20" y2="130" stroke="currentColor" strokeWidth="1" className="text-muted-foreground" />
+                      <line x1="20" y1="30" x2="20" y2="270" stroke="currentColor" strokeWidth="1" className="text-muted-foreground" />
+
+                      {/* Y-axis labels for bar chart */}
+                      {(() => {
+                        const isResponseTime = chartData[currentChart].title === "Response Time";
+                        if (isResponseTime) {
+                          return [10, 50, 90].map((value, i) => {
+                            const y = 270 - ((value / 130) * 240); // Extended to 240px and positioned at bottom
+                            return (
+                              <text key={i} x="15" y={y + 3} className="text-xs fill-muted-foreground" textAnchor="end">
+                                {value}
+                              </text>
+                            );
+                          });
+                        } else {
+                          // For Cost Efficiency chart (0-110 scale)
+                          const isCostEfficiency = chartData[currentChart].title === "Cost Efficiency";
+                          if (isCostEfficiency) {
+                            return [10, 50, 90].map((value, i) => {
+                              const y = 270 - ((value / 110) * 240); // Extended to 240px and positioned at bottom
+                              return (
+                                <text key={i} x="15" y={y + 3} className="text-xs fill-muted-foreground" textAnchor="end">
+                                  {value}
+                                </text>
+                              );
+                            });
+                          } else {
+                            return [0, 25, 50, 75, 100].map((value, i) => {
+                              const y = 270 - ((value / 100) * 240); // Extended to 240px and positioned at bottom
+                              return (
+                                <text key={i} x="15" y={y + 3} className="text-xs fill-muted-foreground" textAnchor="end">
+                                  {value}
+                                </text>
+                              );
+                            });
+                          }
+                        }
+                      })()}
 
                       {/* Bars - only show up to current progress */}
                       {chartData[currentChart].data.slice(0, animationProgress).map((value, index) => {
-                        const x = 50 + (index * 40) - 12;
-                        const height = (value / 100) * 100;
-                        const y = 130 - height;
+                        const isResponseTime = chartData[currentChart].title === "Response Time";
+                        const isCostEfficiency = chartData[currentChart].title === "Cost Efficiency";
+                        const x = (isResponseTime || isCostEfficiency) ? 50 + (index * 30) - 12 : 50 + (index * 40) - 12;
+                        const maxValue = isResponseTime ? 130 : isCostEfficiency ? 110 : 100;
+                        const height = isResponseTime ? (value / maxValue) * 240 : isCostEfficiency ? (value / maxValue) * 240 : (value / maxValue) * 240;
+                        const y = 270 - height;
                         return (
                           <rect
                             key={index}
@@ -258,7 +342,7 @@ const ResultsSection = () => {
                       })}
 
                       {/* Axes labels */}
-                      <text x="220" y="145" className="text-xs fill-muted-foreground" textAnchor="middle">Time</text>
+                      <text x={(chartData[currentChart].title === "Response Time" || chartData[currentChart].title === "Cost Efficiency") ? 400 : 220} y="285" className="text-xs fill-muted-foreground" textAnchor="middle">Time</text>
                     </svg>
                   </div>
                 )}
@@ -280,18 +364,29 @@ const ResultsSection = () => {
 
           {/* Right half - Vertical tiles */}
           <div className="space-y-6">
-            {metrics.map((metric, index) => (
-              <div
-                key={index}
-                className={`flex items-center gap-6 p-6 rounded-2xl bg-background border border-border shadow-sm hover:shadow-lg hover:border-primary/20 transition-all duration-700 group ${
-                  isVisible
-                    ? 'opacity-100 translate-x-0'
-                    : 'opacity-0 translate-x-12'
-                }`}
-                style={{
-                  transitionDelay: `${index * 200}ms`
-                }}
-              >
+            {metrics.map((metric, index) => {
+              // Map chart to corresponding KPI: Response Time(0)->Operations(0), Cost Efficiency(1)->Cost(1), Satisfaction(2)->Satisfaction(2)
+              const isHighlighted = (currentChart === 0 && index === 0) ||
+                                   (currentChart === 1 && index === 1) ||
+                                   (currentChart === 2 && index === 2);
+
+              return (
+                <div
+                  key={index}
+                  className={`flex items-center gap-6 p-6 rounded-2xl shadow-sm transition-all duration-700 group ${
+                    isVisible
+                      ? 'opacity-100 translate-x-0'
+                      : 'opacity-0 translate-x-12'
+                  } ${
+                    isHighlighted
+                      ? 'bg-primary/5 border-2 border-primary/30 shadow-lg scale-105'
+                      : 'bg-background border border-border hover:shadow-lg hover:border-primary/20'
+                  }`}
+                  style={{
+                    transitionDelay: `${index * 200}ms`
+                  }}
+                >
+
                 <div className="flex justify-center group-hover:scale-110 transition-transform duration-300">
                   {metric.icon}
                 </div>
@@ -306,8 +401,9 @@ const ResultsSection = () => {
                     {metric.description}
                   </div>
                 </div>
-              </div>
-            ))}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

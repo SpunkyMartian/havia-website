@@ -4,7 +4,7 @@ import React from 'react';
 const Testimonials = () => {
   const testimonials = [
     {
-      quote: "Havia handles our after-hours calls perfectly. Tenants get immediate responses and our team can actually sleep. Our tenant satisfaction scores increased by 35%.",
+      quote: "The Havia handles our after-hours calls perfectly. Tenants get immediate responses and our team can actually sleep. Our tenant satisfaction scores increased by 35%.",
       author: "Sarah Martinez",
       position: "Property Manager at Riverside Apartments",
       avatar: "bg-cosmic-light/30"
@@ -16,7 +16,7 @@ const Testimonials = () => {
       avatar: "bg-cosmic-light/20"
     },
     {
-      quote: "Managing 500+ units used to require a huge team. With Havia's AI assistant, we've streamlined everything while improving tenant experience.",
+      quote: "Managing 500+ units used to require a huge team. With The Havia's AI assistant, we've streamlined everything while improving tenant experience.",
       author: "Jennifer Thompson",
       position: "CEO at Thompson Property Group",
       avatar: "bg-cosmic-light/40"
@@ -34,7 +34,7 @@ const Testimonials = () => {
             Trusted by property managers everywhere
           </h2>
           <p className="text-muted-foreground text-lg">
-            See how Havia transforms property management operations for companies of all sizes
+            See how The Havia transforms property management operations for companies of all sizes
           </p>
         </div>
         

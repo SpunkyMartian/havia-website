@@ -5,27 +5,12 @@ import { Calendar, Phone, MessageCircle, Clock, CheckCircle, Users } from 'lucid
 
 const ContactSales = () => {
   return (
-    <section id="contact-sales" className="relative w-full py-20 px-6 md:px-12 overflow-hidden bg-background">
-      {/* Cosmic particle effect (background dots) */}
-      <div className="absolute inset-0 cosmic-grid opacity-30"></div>
-
-      {/* Gradient glow effect */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full">
-        <div className="w-full h-full opacity-10 bg-primary blur-[120px]"></div>
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto">
+    <section id="contact-sales" className="w-full py-16 md:py-24 px-6 md:px-12 bg-gradient-to-br from-primary/5 to-background">
+      <div className="max-w-7xl mx-auto">
         <div className="text-center space-y-6 max-w-4xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium">
-            <Users size={16} />
-            Ready to Transform Your Property Management?
-          </div>
           <h2 className="text-3xl md:text-5xl font-medium tracking-tighter text-foreground">
             Let's discuss your specific needs
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Every property portfolio is unique. Schedule a personalized demo with our team to see how Havia can be tailored to your specific requirements.
-          </p>
         </div>
 
         {/* Main CTA Card */}
@@ -36,62 +21,29 @@ const ContactSales = () => {
             
             <div className="relative z-10">
               <div className="text-center mb-6">
-                <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-3">
-                  Schedule Your Personal Demo
-                </h3>
                 <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                  Join hundreds of property managers who've transformed their operations with AI.
-                  Book a 30-minute call to explore how Havia fits your workflow.
+                  Every property portfolio is unique. Schedule a personalized demo with our team to see how The Havia can be tailored to your specific requirements.
                 </p>
               </div>
 
-              {/* Features grid */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div className="text-center p-4">
-                  <div className="h-12 w-12 rounded-full bg-muted/20 flex items-center justify-center mx-auto mb-3">
-                    <Calendar size={20} className="text-foreground/70" />
-                  </div>
-                  <h4 className="font-medium text-foreground mb-1">Personalized Demo</h4>
-                  <p className="text-sm text-muted-foreground">See Havia in action with your specific use cases</p>
-                </div>
-                <div className="text-center p-4">
-                  <div className="h-12 w-12 rounded-full bg-muted/20 flex items-center justify-center mx-auto mb-3">
-                    <MessageCircle size={20} className="text-foreground/70" />
-                  </div>
-                  <h4 className="font-medium text-foreground mb-1">Expert Consultation</h4>
-                  <p className="text-sm text-muted-foreground">Get insights on optimizing your property management</p>
-                </div>
-                <div className="text-center p-4">
-                  <div className="h-12 w-12 rounded-full bg-muted/20 flex items-center justify-center mx-auto mb-3">
-                    <CheckCircle size={20} className="text-foreground/70" />
-                  </div>
-                  <h4 className="font-medium text-foreground mb-1">Custom Solution</h4>
-                  <p className="text-sm text-muted-foreground">Tailored implementation plan for your portfolio</p>
-                </div>
-              </div>
 
-              {/* CTA Button */}
-              <div className="text-center">
-                <p className="text-lg text-foreground mb-4 font-medium">
-                  Schedule a Call with Sales Team
-                </p>
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <Button
+                  onClick={() => window.open('https://docs.google.com/forms/d/e/1FAIpQLSffbrpEIgngYFBmKMrQmRWYlpCb4WvboDfxSJXQ-PjJbXvWjw/viewform?usp=header', '_blank', 'noopener,noreferrer')}
+                  className="bg-primary text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground text-lg h-14 px-10 transition-all duration-200 font-medium"
+                >
+                  Join waitlist
+                </Button>
                 <a
-                  href="https://cal.com/aashrith-v/havia-sales"
+                  href="https://cal.com/aashrith-v/havia-demo"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block"
                 >
-                  <Button
-                    size="lg"
-                    className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg px-8 py-4 h-auto font-medium"
-                  >
-                    <Calendar size={20} className="mr-2" />
-                    Schedule
+                  <Button variant="outline" className="border-border text-foreground hover:bg-accent hover:text-accent-foreground text-lg h-14 px-10 transition-all duration-200 font-medium">
+                    Book a demo
                   </Button>
                 </a>
-                <p className="text-sm text-muted-foreground mt-3">
-                  30-minute call • No commitment required • Free consultation
-                </p>
               </div>
             </div>
           </div>
@@ -112,10 +64,10 @@ const ContactSales = () => {
             <MessageCircle size={24} className="mx-auto mb-3 text-foreground/70" />
             <h4 className="font-medium text-foreground mb-2">Have Questions?</h4>
             <p className="text-sm text-muted-foreground mb-3">
-              Send us your questions and we'll get back to you within 24 hours
+              Reach us, we'll get back to you within 24 hours
             </p>
-            <a href="mailto:sales@thehavia.com" className="text-primary hover:underline font-medium">
-              sales@thehavia.com
+            <a href="mailto:anvith@thehavia.com" className="text-primary hover:underline font-medium">
+              anvith@thehavia.com
             </a>
           </div>
         </div>
