@@ -5,18 +5,6 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --havia-blue: #1845E3;
-    --deep-cobalt: #0D2FA8;
-    --electric: #3B6AFF;
-    --silk: #6B8EFF;
-    --wash: #B3C5FF;
-    --whisper: #E8EEFF;
-    --ice: #F2F5FF;
-    --havia-dark: #0A0F2C;
-    --cool-gray: #5C6070;
-  }
-
   * {
     box-sizing: border-box;
   }
@@ -27,11 +15,15 @@
     -moz-osx-font-smoothing: grayscale;
     font-synthesis: none;
     background: #FFFFFF;
-    color: var(--havia-dark);
+    color: #0A0F2C;
     margin: 0;
   }
 
   ::selection {
     background: rgba(24, 69, 227, 0.15);
   }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
